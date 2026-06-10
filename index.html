@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDGマスターズ50 ｜ 勝者予想投票</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;900&family=Saira:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#15171c;
+    --asphalt-2:#1d2027;
+    --line:#2c303a;
+    --paint:#f4f5f7;
+    --muted:#8b91a0;
+    --signal:#ff2e2e;      /* レッドフラッグ */
+    --amber:#ffb000;       /* ポールポジション */
+    --kawasaki:#3db54a;
+    --yamaha:#1452d6;
+    --honda:#e60012;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.012) 0 2px, transparent 2px 26px),
+      radial-gradient(120% 80% at 50% -10%, #21242c 0%, var(--asphalt) 55%);
+    color:var(--paint);
+    font-family:"Noto Sans JP","Saira",sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px 80px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;margin-top:22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
+  .hero img{width:100%;height:clamp(180px,34vw,330px);object-fit:cover;object-position:center 38%;display:block;opacity:.62}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,23,28,.1) 0%,rgba(21,23,28,.35) 45%,var(--asphalt) 100%)}
+  .hero-body{position:absolute;left:0;right:0;bottom:0;padding:clamp(16px,3vw,30px);z-index:2}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"Saira Condensed";font-weight:700;letter-spacing:.22em;font-size:12px;color:var(--amber);text-transform:uppercase;margin-bottom:10px}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--signal)}
+  h1{font-family:"Saira Condensed","Noto Sans JP";font-weight:900;line-height:.92;
+     font-size:clamp(38px,9vw,84px);letter-spacing:-.01em;text-transform:uppercase}
+  h1 .jp{display:block;font-family:"Noto Sans JP";font-weight:900;font-size:clamp(15px,3.4vw,26px);letter-spacing:.04em;color:var(--paint);margin-top:6px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-family:"Saira";font-size:14px;color:#d6d9e0}
+  .meta b{font-family:"Saira Condensed";font-weight:700;color:var(--signal);letter-spacing:.04em}
+
+  /* ---------- INTRO ---------- */
+  .lead{margin:26px 2px 8px;font-size:15px;line-height:1.85;color:#c7ccd6;max-width:74ch}
+  .lead strong{color:#fff;font-weight:700}
+  .sub{font-family:"Saira Condensed";font-weight:700;letter-spacing:.16em;font-size:13px;text-transform:uppercase;color:var(--muted);
+       margin:34px 2px 16px;display:flex;align-items:center;gap:12px}
+  .sub::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* ---------- GRID ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:680px){.grid{grid-template-columns:1fr}}
+  .card{position:relative;background:linear-gradient(180deg,var(--asphalt-2),#171a20);
+        border:1px solid var(--line);border-radius:13px;overflow:hidden;
+        display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:#3a3f4c;transform:translateY(-2px)}
+  .card .photo{position:relative;aspect-ratio:3/2;overflow:hidden;background:#000}
+  .card .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .card:hover .photo img{transform:scale(1.05)}
+  .num{position:absolute;top:10px;left:12px;font-family:"Saira Condensed";font-weight:900;font-size:30px;line-height:1;
+       color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);z-index:2}
+  .num small{display:block;font-size:9px;letter-spacing:.2em;color:var(--amber);margin-top:2px}
+  .marque{position:absolute;top:0;right:0;bottom:0;width:6px;z-index:2}
+  .badge{position:absolute;bottom:10px;right:12px;font-family:"Saira Condensed";font-weight:700;letter-spacing:.1em;
+         font-size:10px;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:rgba(0,0,0,.62);backdrop-filter:blur(2px);z-index:2}
+  .info{padding:15px 16px 16px;display:flex;flex-direction:column;flex:1}
+  .name{font-family:"Noto Sans JP";font-weight:900;font-size:22px;letter-spacing:.02em;line-height:1.1}
+  .name .age{font-family:"Saira Condensed";color:var(--muted);font-size:15px;font-weight:700;margin-left:7px}
+  .rig{font-family:"Saira";font-size:12.5px;color:#aeb4c0;margin-top:7px;line-height:1.5}
+  .rig .bike{color:#fff;font-weight:600}
+  .bio{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:9px;flex:1}
+  .vote-btn{margin-top:14px;width:100%;border:1px solid var(--line);background:#23262e;color:#fff;
+            font-family:"Saira Condensed";font-weight:700;letter-spacing:.14em;font-size:14px;text-transform:uppercase;
+            padding:12px;border-radius:8px;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:9px}
+  .vote-btn:hover{background:var(--signal);border-color:var(--signal)}
+  .vote-btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .vote-btn.chosen{background:var(--signal);border-color:var(--signal);box-shadow:0 0 0 3px rgba(255,46,46,.18)}
+  .vote-btn .check{display:none}
+  .vote-btn.chosen .check{display:inline}
+  .vote-btn.chosen .lbl::after{content:" 投票済み"}
+
+  /* ---------- RESULTS ---------- */
+  .tower{margin-top:30px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(180deg,#1a1d24,#15171c);overflow:hidden}
+  .tower-head{display:flex;align-items:baseline;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+  .tower-head h2{font-family:"Saira Condensed";font-weight:900;letter-spacing:.14em;font-size:16px;text-transform:uppercase}
+  .tower-head .total{font-family:"Saira";font-size:12.5px;color:var(--muted)}
+  .tower-head .total b{color:var(--amber);font-weight:600;font-size:15px;font-family:"Saira Condensed"}
+  .rows{padding:8px 14px 16px}
+  .row{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.05)}
+  .row:last-child{border-bottom:none}
+  .pos{font-family:"Saira Condensed";font-weight:900;font-size:19px;color:var(--muted);text-align:center}
+  .row.p1 .pos{color:var(--amber)}
+  .bar-line{display:flex;flex-direction:column;gap:6px}
+  .bar-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .bar-name{font-family:"Noto Sans JP";font-weight:700;font-size:14px}
+  .row.p1 .bar-name{color:var(--amber)}
+  .bar-pct{font-family:"Saira Condensed";font-weight:700;font-size:15px;color:#e7e9ee;white-space:nowrap}
+  .bar-pct span{color:var(--muted);font-size:11px;font-weight:500;margin-left:5px}
+  .track{height:9px;background:#0e1014;border-radius:5px;overflow:hidden}
+  .fill{height:100%;width:0;border-radius:5px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+  .note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.7}
+  .reset{display:block;margin:14px auto 0;background:none;border:1px solid var(--line);color:var(--muted);
+         font-family:"Saira Condensed";font-weight:700;letter-spacing:.1em;font-size:12px;text-transform:uppercase;
+         padding:9px 18px;border-radius:7px;cursor:pointer;transition:.15s}
+  .reset:hover{color:#fff;border-color:#3a3f4c}
+  .hidden{display:none}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}.card .photo img,.fill{transition:none!important}}
+
+  footer{text-align:center;margin-top:34px;font-size:11px;color:#5a606e;line-height:1.8}
+  footer a{color:#7a818f}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <img src="https://img.webike-cdn.net/@news/wp-content/uploads/2026/05/legend-top.jpg" alt="SDGマスターズ50 参戦レジェンドライダーたち">
+    <div class="hero-body">
+      <span class="eyebrow">MFJ全日本ロードレース 第4戦 筑波</span>
+      <h1>SDG MASTERS 50
+        <span class="jp">レジェンド5名、若手とガチバトル。勝つのは誰だ？</span>
+      </h1>
+      <div class="meta">
+        <span><b>6.21</b> 筑波サーキット</span>
+        <span><b>CLASS</b> JP-SPORT（旧JP250）</span>
+        <span><b>50+</b> オーバー50のレジェンド参戦</span>
+      </div>
+    </div>
+  </header>
+
+  <p class="lead">
+    50代のレジェンドライダー5名が、若手育成カテゴリー「JP-SPORT」にスポット参戦。世界選手権や国内トップで活躍してきた猛者たちが、未来あるライダーたちと真剣勝負を繰り広げる特別企画です。
+    <strong>あなたは誰が勝つと思う？</strong> 1人に投票すると、リアルタイムの予想ランキングが表示されます。
+  </p>
+
+  <h2 class="sub">出走ライダー ／ 一人を選んで投票</h2>
+
+  <!-- GRID -->
+  <div class="grid" id="grid"></div>
+
+  <!-- RESULTS -->
+  <section class="tower hidden" id="tower">
+    <div class="tower-head">
+      <h2>予想ランキング</h2>
+      <div class="total">総投票数 <b id="totalVotes">0</b> 票</div>
+    </div>
+    <div class="rows" id="rows"></div>
+    <button class="reset" id="resetBtn">投票し直す</button>
+  </section>
+
+  <p class="note" id="prompt">※ 1人に1票。投票後はいつでも選び直せます。</p>
+
+  <footer>
+    出典：<a href="https://news.webike.net/raceinfo/537088/" target="_blank" rel="noopener">Webikeプラス</a>「【全日本ロードレース】レジェンドと若手がガチバトル！ 第4戦筑波でベテラン5名が参戦の『SDGマスターズ50』開催」<br>
+    写真：佐藤寿宏 ／ ※掲載写真のバイクと参戦車は異なる場合があります。本ページはファン向けの予想投票です。
+  </footer>
+</div>
+
+<script>
+const RIDERS = [
+  { id:"yanagawa", num:"01", name:"柳川 明",   age:54, marque:"var(--kawasaki)", brand:"KAWASAKI",
+    team:"RS-ITOH", bike:"カワサキ Ninja ZX-25R",
+    bio:"“Mr.カワサキ”。世界選手権でも活躍した実力派ベテラン。",
+    img:"https://img.webike-cdn.net/@news/wp-content/uploads/2026/05/G9A2116.jpg" },
+  { id:"haga", num:"02", name:"芳賀 紀行",   age:51, marque:"var(--yamaha)", brand:"YAMAHA",
+    team:"Nitro Ryota Racing", bike:"ヤマハ YZF-R3",
+    bio:"世界選手権通算43勝を誇る名ライダー。約10年ぶりに公式戦へ復帰。",
+    img:"https://img.webike-cdn.net/@news/wp-content/uploads/2026/05/KT13463.jpg" },
+  { id:"kagayama", num:"03", name:"加賀山 就臣", age:52, marque:"var(--honda)", brand:"HONDA",
+    team:"Team KAGAYAMA SDG N-PLAN", bike:"ホンダ CBR250RR",
+    bio:"世界選手権で活躍後、カテゴリー活性化に尽力。本企画にも関与する仕掛け人。",
+    img:"https://img.webike-cdn.net/@news/wp-content/uploads/2026/05/G9A4372.jpg" },
+  { id:"kikuchi", num:"04", name:"菊池 健一郎", age:58, marque:"var(--yamaha)", brand:"YAMAHA",
+    team:"2436GO WORKMAN+ Fujimotodenki", bike:"ヤマハ YZF-R3",
+    bio:"1990年代、名門SRSスガヤを支えたスーパーノービスライダー。",
+    img:"https://img.webike-cdn.net/@news/wp-content/uploads/2026/05/G9A1729.jpg" },
+  { id:"kobayashi", num:"05", name:"小林 正義", age:56, marque:"var(--yamaha)", brand:"YAMAHA",
+    team:"2436GO WORKMAN+ Fujimotodenki", bike:"ヤマハ YZF-R3",
+    bio:"1990年代の筑波サーキットで圧倒的な強さを誇った元スーパーノービス。",
+    img:"https://img.webike-cdn.net/@news/wp-content/uploads/2026/05/G9A1723.jpg" },
+];
+
+const VOTES_KEY = "sdg_masters50_votes";
+const MINE_KEY  = "sdg_masters50_myvote";
+
+let votes = {};          // {riderId: count}
+let myVote = null;       // riderId
+let memMode = false;     // storageが使えない場合のフォールバック
+
+RIDERS.forEach(r => votes[r.id] = 0);
+
+/* ---------- storage helpers (graceful fallback) ---------- */
+async function loadState(){
+  try{
+    const res = await window.storage.get(VOTES_KEY, true);
+    if(res && res.value){ const v = JSON.parse(res.value); RIDERS.forEach(r=>votes[r.id]=v[r.id]||0); }
+  }catch(e){ /* 未設定 or 未対応 */ }
+  try{
+    const mine = await window.storage.get(MINE_KEY, false);
+    if(mine && mine.value){ myVote = JSON.parse(mine.value); }
+  }catch(e){}
+  if(typeof window.storage === "undefined") memMode = true;
+}
+async function saveVotes(){
+  if(memMode) return;
+  try{ await window.storage.set(VOTES_KEY, JSON.stringify(votes), true); }
+  catch(e){ memMode = true; }
+}
+async function saveMine(){
+  if(memMode) return;
+  try{
+    if(myVote === null) await window.storage.delete(MINE_KEY, false);
+    else await window.storage.set(MINE_KEY, JSON.stringify(myVote), false);
+  }catch(e){}
+}
+
+/* ---------- render cards ---------- */
+function renderCards(){
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  RIDERS.forEach(r=>{
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="photo">
+        <span class="num">${r.num}<small>GRID</small></span>
+        <span class="marque" style="background:${r.marque}"></span>
+        <span class="badge" style="color:${r.marque}">${r.brand}</span>
+        <img src="${r.img}" alt="${r.name}" loading="lazy">
+      </div>
+      <div class="info">
+        <div class="name">${r.name}<span class="age">${r.age}</span></div>
+        <div class="rig">${r.team}<br><span class="bike">${r.bike}</span></div>
+        <p class="bio">${r.bio}</p>
+        <button class="vote-btn" data-id="${r.id}" aria-pressed="false">
+          <span class="check">✓</span><span class="lbl">この人が勝つ</span>
+        </button>
+      </div>`;
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll(".vote-btn").forEach(b=>{
+    b.addEventListener("click", ()=>castVote(b.dataset.id));
+  });
+}
+
+/* ---------- voting ---------- */
+async function castVote(id){
+  if(myVote === id) return;          // 同じ人なら何もしない
+  if(myVote !== null && votes[myVote] > 0) votes[myVote]--;   // 旧票を戻す
+  votes[id]++;
+  myVote = id;
+  await saveVotes();
+  await saveMine();
+  syncUI();
+}
+
+async function resetVote(){
+  if(myVote !== null && votes[myVote] > 0) votes[myVote]--;
+  myVote = null;
+  await saveVotes();
+  await saveMine();
+  syncUI();
+}
+
+/* ---------- UI sync ---------- */
+function syncUI(){
+  // ボタン状態
+  document.querySelectorAll(".vote-btn").forEach(b=>{
+    const on = b.dataset.id === myVote;
+    b.classList.toggle("chosen", on);
+    b.setAttribute("aria-pressed", on ? "true":"false");
+    b.querySelector(".lbl").textContent = on ? "あなたの予想" : "この人が勝つ";
+  });
+
+  const total = Object.values(votes).reduce((a,c)=>a+c,0);
+  const tower  = document.getElementById("tower");
+  const prompt = document.getElementById("prompt");
+
+  if(myVote === null){
+    tower.classList.add("hidden");
+    prompt.classList.remove("hidden");
+    return;
+  }
+  tower.classList.remove("hidden");
+  prompt.classList.add("hidden");
+  document.getElementById("totalVotes").textContent = total.toLocaleString("ja-JP");
+
+  const ranked = [...RIDERS].sort((a,b)=> votes[b.id]-votes[a.id]);
+  const rows = document.getElementById("rows");
+  rows.innerHTML = "";
+  ranked.forEach((r,i)=>{
+    const pct = total ? Math.round(votes[r.id]/total*1000)/10 : 0;
+    const row = document.createElement("div");
+    row.className = "row" + (i===0 && votes[r.id]>0 ? " p1":"");
+    row.innerHTML = `
+      <div class="pos">P${i+1}</div>
+      <div class="bar-line">
+        <div class="bar-top">
+          <span class="bar-name">${r.name}${r.id===myVote?' ●':''}</span>
+          <span class="bar-pct">${pct}%<span>${votes[r.id].toLocaleString("ja-JP")}票</span></span>
+        </div>
+        <div class="track"><div class="fill" style="background:${r.marque}"></div></div>
+      </div>`;
+    rows.appendChild(row);
+    // アニメーションのため次フレームで幅を設定
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      row.querySelector(".fill").style.width = (total? Math.max(pct,2):0) + "%";
+    }));
+  });
+}
+
+/* ---------- init ---------- */
+(async function(){
+  renderCards();
+  await loadState();
+  syncUI();
+  document.getElementById("resetBtn").addEventListener("click", resetVote);
+})();
+</script>
+</body>
+</html>
