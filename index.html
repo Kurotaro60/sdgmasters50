@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SDGマスターズ50 ｜ 予想馬券＆オッズ</title>
+<title>SDGマスターズ50 ｜ 予想車券＆オッズ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;900&family=Saira:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -124,7 +124,7 @@
   .clear{border:1px solid var(--line);background:none;color:var(--muted);font-family:"Saira Condensed";font-weight:700;letter-spacing:.1em;font-size:12px;text-transform:uppercase;padding:0 18px;border-radius:9px;cursor:pointer}
   .clear:hover{color:#fff;border-color:#3a4150}
 
-  /* ---------- 馬券 TICKETS ---------- */
+  /* ---------- 車券 TICKETS ---------- */
   .tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
   .empty-note{font-size:13px;color:var(--muted);padding:20px;text-align:center;border:1px dashed var(--line);border-radius:12px;line-height:1.7}
   .ticket{background:var(--slip);color:var(--slip-ink);border-radius:10px;overflow:hidden;position:relative;box-shadow:0 8px 22px rgba(0,0,0,.35);font-family:"Roboto Mono"}
@@ -166,7 +166,7 @@
     <img src="https://img.webike-cdn.net/@news/wp-content/uploads/2026/05/legend-top.jpg" alt="SDGマスターズ50 参戦レジェンドライダー">
     <div class="hero-body">
       <span class="eyebrow">MFJ全日本ロードレース 第4戦 筑波 ／ JP-SPORT</span>
-      <h1>SDG MASTERS 50<span class="jp">予想馬券売り場 ── 単勝・3連単・5連単</span></h1>
+      <h1>SDG MASTERS 50<span class="jp">予想車券売り場 ── 単勝・3連単・5連単</span></h1>
       <div class="meta">
         <span><b>6.21</b> 筑波サーキット</span>
         <span><b>5</b> 出走（レジェンド5名）</span>
@@ -176,8 +176,8 @@
   </header>
 
   <p class="lead">
-    50代のレジェンド5名が若手育成クラスにスポット参戦。この5人の<strong>着順を競馬の馬券のように予想</strong>します。投票が集まるほど人気のライダーのオッズは下がり、穴っぽい予想ほど配当が大きくなる仕組み（パリミューチュエル方式）です。
-    まず買いたい券種を選んでください。
+    50代のレジェンド5名が若手育成クラスにスポット参戦。<br>
+    <strong>単勝から三連単、五連単を予想しよう。</strong>
   </p>
 
   <!-- ODDS BOARD -->
@@ -185,7 +185,7 @@
   <div class="board" id="board"></div>
 
   <!-- BET WINDOW -->
-  <h2 class="sec-title">馬券を買う</h2>
+  <h2 class="sec-title">車券を買う</h2>
   <section class="window">
     <div class="tabs">
       <button class="tab on" data-mode="tan">単勝<span class="en">WIN</span></button>
@@ -198,14 +198,14 @@
       <div class="chips" id="chips"></div>
       <div class="quote" id="quote"></div>
       <div class="actions">
-        <button class="buy" id="buyBtn" disabled>馬券を買う</button>
+        <button class="buy" id="buyBtn" disabled>車券を買う</button>
         <button class="clear" id="clearBtn">クリア</button>
       </div>
     </div>
   </section>
 
   <!-- MY TICKETS -->
-  <h2 class="sec-title">あなたの馬券</h2>
+  <h2 class="sec-title">あなたの車券</h2>
   <div id="myTickets"></div>
 
   <p class="disc">
@@ -345,7 +345,7 @@ function renderWindow(){
   if(!q){
     const left=SLOTS[mode]-pick.length;
     quote.innerHTML=`<span class="waiting">あと <b>${left}</b> 人選ぶとオッズが表示されます（${LABELS[mode]}）</span>`;
-    buy.disabled=true; buy.textContent="馬券を買う";
+    buy.disabled=true; buy.textContent="車券を買う";
   }else{
     quote.innerHTML=`
       <div><div class="ql">${LABELS[mode]} 予想オッズ</div>
@@ -367,7 +367,7 @@ function toggle(id){
 function renderTickets(newTs){
   const host=document.getElementById("myTickets");
   if(!myTickets.length){
-    host.innerHTML=`<div class="empty-note">まだ馬券がありません。上の売り場で予想して「馬券を買う」を押すと、ここに発券されます。</div>`;
+    host.innerHTML=`<div class="empty-note">まだ車券がありません。上の売り場で予想して「車券を買う」を押すと、ここに発券されます。</div>`;
     return;
   }
   const grid=document.createElement("div"); grid.className="tickets";
